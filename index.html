@@ -29,11 +29,9 @@
       position: fixed;
       top: 0;
       left: 0;
-      width: 100%;
-      height: 100%;
-      height: 100dvh;
       border: none;
       display: block;
+      transform-origin: top left;
     }
   </style>
 </head>
@@ -41,10 +39,34 @@
 <body>
 
   <iframe
+    id="figma-frame"
     class="prototype"
-    src="https://embed.figma.com/proto/vtEdLVFofwoCDBjhrvTq4u/Untitled?node-id=139-316&p=f&viewport=240%2C-473%2C0.13&scaling=contain&content-scaling=fixed&starting-point-node-id=139%3A316&page-id=0%3A1&embed-host=share&footer=false"
+    src="https://embed.figma.com/proto/vtEdLVFofwoCDBjhrvTq4u/Untitled?node-id=139-316&p=f&viewport=240%2C-473%2C0.13&scaling=scale-down&content-scaling=fixed&starting-point-node-id=139%3A316&page-id=0%3A1&embed-host=share&footer=false&viewport-controls=false"
     allowfullscreen
   ></iframe>
+
+  <script>
+    function fitPrototype() {
+      const iframe = document.getElementById('figma-frame');
+      const designHeight = 852; // Tinggi standar frame iPhone di Figma (ganti ke 812 jika pakai frame iPhone X/13 mini)
+      const viewW = window.innerWidth;
+      const viewH = window.innerHeight;
+
+      if (viewH < designHeight) {
+        const scale = viewH / designHeight;
+        iframe.style.width = (viewW / scale) + 'px';
+        iframe.style.height = designHeight + 'px';
+        iframe.style.transform = `scale(${scale})`;
+      } else {
+        iframe.style.width = viewW + 'px';
+        iframe.style.height = viewH + 'px';
+        iframe.style.transform = 'none';
+      }
+    }
+
+    fitPrototype();
+    window.addEventListener('resize', fitPrototype);
+  </script>
 
 </body>
 </html>
