@@ -6,10 +6,10 @@
 
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="My App">
+  <meta name="apple-mobile-web-app-title" content="Superbank">
   <meta name="theme-color" content="#E4F2DA">
 
-  <title>My Mobile App</title>
+  <title>Superbank Prototype</title>
 
   <style>
     * {
@@ -28,34 +28,39 @@
     .prototype {
       position: fixed;
       top: 0;
-      left: 0;
+      left: 50%;
       border: none;
       display: block;
-      transform-origin: top left;
+      transform-origin: top center;
     }
   </style>
 </head>
 
 <body>
 
-<iframe style="border: 1px solid rgba(0, 0, 0, 0.1);" width="800" height="450" src="https://embed.figma.com/proto/vtEdLVFofwoCDBjhrvTq4u/Superbank-Prototype?node-id=317-1800&p=f&viewport=240%2C-473%2C0.13&scaling=scale-down&content-scaling=fixed&starting-point-node-id=317%3A1800&page-id=0%3A1&show-proto-sidebar=1&embed-host=share" allowfullscreen></iframe>
+  <iframe
+    id="figma-frame"
+    class="prototype"
+    src="https://embed.figma.com/proto/vtEdLVFofwoCDBjhrvTq4u/Superbank-Prototype?node-id=317-1800&p=f&viewport=240%2C-473%2C0.13&scaling=scale-down&content-scaling=fixed&starting-point-node-id=317%3A1800&page-id=0%3A1&embed-host=share&footer=false"
+    allowfullscreen
+  ></iframe>
 
   <script>
     function fitPrototype() {
       const iframe = document.getElementById('figma-frame');
-      const designHeight = 852; // Tinggi standar frame iPhone di Figma (ganti ke 812 jika pakai frame iPhone X/13 mini)
+      const designHeight = 852;
       const viewW = window.innerWidth;
       const viewH = window.innerHeight;
 
       if (viewH < designHeight) {
         const scale = viewH / designHeight;
-        iframe.style.width = (viewW / scale) + 'px';
-        iframe.style.height = designHeight + 'px';
-        iframe.style.transform = `scale(${scale})`;
-      } else {
         iframe.style.width = viewW + 'px';
-        iframe.style.height = viewH + 'px';
-        iframe.style.transform = 'none';
+        iframe.style.height = designHeight + 'px';
+        iframe.style.transform = `translateX(-50%) scale(${scale})`;
+      } else {
+        iframe.style.width = '100%';
+        iframe.style.height = '100dvh';
+        iframe.style.transform = 'translateX(-50%)';
       }
     }
 
